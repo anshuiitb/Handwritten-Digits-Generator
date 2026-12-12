@@ -14,10 +14,23 @@ All scores use 10,000 generated images. **FID** uses Inception-v3 (ImageNet) fea
 | DCGAN v1 (TensorFlow tutorial architecture) | `01` | 29.9 | 7.63 |
 | DCGAN v2: spectral norm, label smoothing, EMA, Adam β₁ = 0.5 | `02` | 29.5 | 7.15 |
 | DCGAN v3: SNGAN recipe (hinge loss, TTUR, wider D) | `03` | 38.6 | 6.32 |
-| **Conditional DCGAN v4 (setting B, epoch 100)** | `04` | **8.56** | **9.74** |
+| **Conditional DCGAN v4 (setting B, epoch 100)** | `04` | **8.56** best of 3 runs (mean 9.04) | **9.74** |
 | Real vs real (train vs test, the floor) | `03` | 1.75 | 9.76 |
 
-**Headline:** FID fell from 117.5 (baseline) to 8.56 (conditional DCGAN), a **13.7× improvement**. The unconditional DCGAN reaches IS **7.2** (v2, 7.15).
+**Headline:** FID fell from 117.5 (baseline) to 8.56 (conditional DCGAN, best of three runs), a **13.7× improvement**. The unconditional DCGAN reaches IS **7.2** (v2, 7.15).
+
+### Run-to-run variation (v4, setting B, epoch 100, raw generator)
+
+The conditional DCGAN was trained three times with identical code and seed; GPU training is not bit-for-bit deterministic.
+
+| Run | FID | IS | File |
+|---|---|---|---|
+| 1 | 8.56 | 9.74 | `results/v4/results_v4.json` |
+| 2 | 9.42 | 9.72 | `results/v4/results_v4_run2.json` |
+| 3 | 9.13 | 9.68 | `results/v4/results_v4_run3.json` |
+| **Mean ± std** | **9.04 ± 0.44** | **9.71** | |
+
+The trained generator from run 3 (FID 9.13) is included: `results/v4/B_generator_raw_epoch_100_run3.keras`. Load it with `tf.keras.models.load_model(...)` and call it with `[noise (n, 100), labels (n,)]`.
 
 ## What changed between versions
 
